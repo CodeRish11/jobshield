@@ -1,0 +1,105 @@
+/* Plain CSS (no framework) so it is easy to learn and explain. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6fb;
+  color: #1c2333;
+}
+
+.page { max-width: 920px; margin: 0 auto; padding: 0 16px 40px; }
+
+.hero {
+  text-align: center;
+  padding: 44px 16px 28px;
+}
+.logo { font-size: 28px; font-weight: 800; color: #1d4ed8; }
+.hero h1 { font-size: 34px; margin: 14px 0 10px; }
+.hero p { color: #475069; max-width: 680px; margin: 0 auto; line-height: 1.6; }
+
+.stats {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px;
+}
+.stats span {
+  background: #fff; border: 1px solid #dbe2f0; border-radius: 999px;
+  padding: 8px 16px; font-size: 14px; color: #475069;
+}
+.stats strong { color: #1d4ed8; }
+
+.card {
+  background: #fff; border: 1px solid #dbe2f0; border-radius: 16px;
+  padding: 24px; margin: 18px 0;
+  box-shadow: 0 4px 18px rgba(20, 40, 90, 0.05);
+}
+.card h2 { margin-top: 0; }
+
+label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0; }
+input, textarea {
+  width: 100%; margin-top: 6px; padding: 11px 12px;
+  border: 1px solid #c6d0e4; border-radius: 10px;
+  font: inherit; font-weight: 400; background: #fbfcff;
+}
+input:focus, textarea:focus { outline: 2px solid #93b4f5; border-color: #1d4ed8; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 700px) { .grid-3 { grid-template-columns: 1fr; } }
+
+button { font: inherit; cursor: pointer; border-radius: 10px; }
+.primary {
+  background: #1d4ed8; color: #fff; border: none;
+  padding: 12px 22px; font-weight: 700; margin-top: 8px;
+}
+.primary:hover { background: #1e40af; }
+.primary:disabled { opacity: 0.6; cursor: wait; }
+.ghost {
+  background: #eef2ff; color: #1d4ed8; border: 1px solid #c7d4f8;
+  padding: 8px 14px; font-weight: 600;
+}
+.sample-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+
+.error { color: #b91c1c; font-weight: 600; }
+.info { color: #166534; font-weight: 600; }
+.muted { color: #64708c; }
+
+.result { border-radius: 14px; padding: 20px; margin-top: 22px; border: 2px solid; }
+.result.high { background: #fef2f2; border-color: #fca5a5; }
+.result.medium { background: #fffbeb; border-color: #fcd34d; }
+.result.low { background: #f0fdf4; border-color: #86efac; }
+
+.score-row { display: flex; align-items: center; gap: 16px; }
+.score-circle {
+  width: 72px; height: 72px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 26px; font-weight: 800; color: #fff; background: #64708c;
+}
+.result.high .score-circle { background: #dc2626; }
+.result.medium .score-circle { background: #d97706; }
+.result.low .score-circle { background: #16a34a; }
+.score-row h3 { margin: 0; font-size: 24px; }
+.score-row p { margin: 4px 0 0; color: #475069; }
+
+.bar { height: 12px; background: #e5e9f4; border-radius: 999px; margin: 16px 0; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: #64708c; transition: width 0.5s ease; }
+.result.high .bar-fill { background: #dc2626; }
+.result.medium .bar-fill { background: #d97706; }
+.result.low .bar-fill { background: #16a34a; }
+
+.result ul { line-height: 1.7; padding-left: 20px; }
+.advice { line-height: 1.6; }
+.disclaimer { font-size: 13px; color: #64708c; }
+
+.search-row { display: flex; gap: 10px; align-items: start; }
+.search-row input { margin-top: 0; }
+.search-row .primary { margin-top: 0; white-space: nowrap; }
+
+.report-list { list-style: none; padding: 0; }
+.report-list li {
+  border: 1px solid #e2e8f5; border-radius: 10px; padding: 12px 14px; margin: 10px 0;
+}
+.report-list p { margin: 6px 0 0; color: #475069; }
+
+.rules { line-height: 1.9; padding-left: 20px; }
+code { background: #eef2ff; padding: 1px 6px; border-radius: 6px; }
+
+footer { text-align: center; color: #64708c; font-size: 14px; padding-top: 10px; }

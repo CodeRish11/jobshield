@@ -1,0 +1,50 @@
+# Full stack in Docker: MySQL + Spring Boot backend + React frontend.
+# Usage:
+#   docker compose up --build
+# Then open http://localhost:5173
+# Admin key for approving reports: change-me-admin-key (change before deploying)
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: jobshield-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: jobshield
+    ports:
+      - "3306:3306"
+    volumes:
+      - jobshield-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: jobshield-backend
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/jobshield?useSSL=false&serverTimezone=Asia/Kolkata
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      FRONTEND_URL: http://localhost:5173
+      ADMIN_KEY: change-me-admin-key
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8080/api
+    container_name: jobshield-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  jobshield-data:

@@ -1,0 +1,22 @@
+# Render Blueprint for the Spring Boot backend.
+# In Render: New > Blueprint > connect this GitHub repo.
+# Then fill the secret env vars in the Render dashboard.
+services:
+  - type: web
+    name: jobshield-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_URL
+        sync: false # jdbc:mysql://<host>:<port>/jobshield?useSSL=true&serverTimezone=Asia/Kolkata
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: FRONTEND_URL
+        sync: false # your Vercel URL, e.g. https://jobshield.vercel.app
+      - key: ADMIN_KEY
+        generateValue: true
