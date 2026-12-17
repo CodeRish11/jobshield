@@ -6,6 +6,8 @@ Students in India receive fake job offers on WhatsApp, Telegram and Instagram:
 **JobShield** lets a student paste any job message and instantly get a
 **scam risk score (0–100) with clear reasons**, search previously reported
 scams, and report new scams to protect other students.
+**Live demo:** https://jobshield-ivory.vercel.app
+(first check may take ~1 minute while the free backend wakes up)
 
 ## Tech stack
 

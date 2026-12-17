@@ -167,7 +167,7 @@ export default function App() {
             </div>
             {error && <p className="error">{error}</p>}
             <button className="primary" type="submit" disabled={loading}>
-              {loading ? 'Checking...' : 'Check scam risk'}
+              {loading ? 'Checking... (first check may take ~1 min while the backend wakes)' : 'Check scam risk'}
             </button>
           </form>
 
