@@ -8,12 +8,12 @@ Students in India receive fake job offers on WhatsApp, Telegram and Instagram:
 scams, and report new scams to protect other students.
 **Live demo:** https://jobshield-ivory.vercel.app
 (first check may take ~1 minute while the free backend wakes up)
-
-## Tech stack
 ## Screenshots
-![high](docs/screenshots/high-risk.jpg)
 ![home](docs/screenshots/home.jpg)
+![high](docs/screenshots/high-risk.jpg)
 ![low](docs/screenshots/low-risk.jpg)
+## Tech stack
+
 | Layer | Technology |
 |---|---|
 | Frontend | HTML, CSS, JavaScript, React.js (Vite), Axios |
