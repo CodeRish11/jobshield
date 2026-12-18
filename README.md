@@ -10,7 +10,10 @@ scams, and report new scams to protect other students.
 (first check may take ~1 minute while the free backend wakes up)
 
 ## Tech stack
-
+## Screenshots
+![high](docs/screenshots/high-risk.jpg)
+![home](docs/screenshots/home.jpg)
+![low](docs/screenshots/low-risk.jpg)
 | Layer | Technology |
 |---|---|
 | Frontend | HTML, CSS, JavaScript, React.js (Vite), Axios |
