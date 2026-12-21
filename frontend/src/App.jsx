@@ -50,7 +50,11 @@ export default function App() {
 
   const update = (field) => (event) =>
     setForm((prev) => ({ ...prev, [field]: event.target.value }));
-
+  function handleClear() {
+  setForm(EMPTY);
+  setResult(null);
+  setError('');
+}
   async function handleCheck(event) {
     event.preventDefault();
     setError('');
@@ -166,6 +170,9 @@ export default function App() {
               </label>
             </div>
             {error && <p className="error">{error}</p>}
+            <button type="button" className="ghost" onClick={handleClear}>
+  Clear
+</button>
             <button className="primary" type="submit" disabled={loading}>
               {loading ? 'Checking... (first check may take ~1 min while the backend wakes)' : 'Check scam risk'}
             </button>
