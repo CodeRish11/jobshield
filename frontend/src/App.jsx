@@ -30,6 +30,7 @@ export default function App() {
   // React re-renders only the affected part of the page.
   const [form, setForm] = useState(EMPTY);
   const [result, setResult] = useState(null);
+  const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -54,6 +55,16 @@ export default function App() {
   setForm(EMPTY);
   setResult(null);
   setError('');
+}
+async function handleCopyResult() {
+  if (!result) return;
+  const text =
+    `JobShield result: ${result.riskLevel} RISK (${result.riskScore}/100)\n` +
+    `Reasons:\n- ${result.reasons.join('\n- ')}\n` +
+    `Advice: ${result.advice}`;
+  await navigator.clipboard.writeText(text);
+  setCopied(true);
+  setTimeout(() => setCopied(false), 2000);
 }
   async function handleCheck(event) {
     event.preventDefault();
@@ -202,6 +213,9 @@ export default function App() {
                 This score is a risk indicator, not final proof. Always verify the job on the
                 official company website.
               </p>
+              <button type="button" className="ghost" onClick={handleCopyResult}>
+  {copied ? 'Copied!' : 'Copy result'}
+</button>
             </div>
           )}
         </section>
