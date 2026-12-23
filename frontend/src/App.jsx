@@ -155,6 +155,7 @@ export default function App() {
                 placeholder="Paste the full WhatsApp / Telegram / email message here..."
               />
             </label>
+            <p className="muted">{form.message.length} characters (minimum 20)</p>
             <div className="grid-3">
               <label>
                 Contact email
