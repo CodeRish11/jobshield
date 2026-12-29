@@ -68,4 +68,18 @@ class ScoringServiceTest {
 
         assertTrue(result.score() <= 100);
     }
+
+@Test
+void telegramOnlyContactAddsPoints() {
+    CheckRequest request = new CheckRequest(
+            "XYZ Ltd",
+            "Contact us on Telegram to apply for this internship role.",
+            "hr@xyzltd.in", "9999999999", "");
+
+    ScoringService.ScoreResult result = scoringService.score(request, false);
+
+    assertEquals(10, result.score());
+    assertTrue(result.reasons().stream()
+            .anyMatch(reason -> reason.contains("Telegram")));
+}
 }

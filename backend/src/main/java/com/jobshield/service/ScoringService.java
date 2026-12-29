@@ -93,6 +93,10 @@ public class ScoringService {
             score += 10;
             reasons.add("Contact is only on WhatsApp and no official website is given. (+10)");
         }
+        if (lower.contains("telegram") && isBlank(request.websiteUrl())) {
+    score += 10;
+    reasons.add("Contact is only on Telegram and no official website is given. (+10)");
+}
         if (isBlank(request.companyName())) {
             score += 5;
             reasons.add("Company name is not clearly mentioned. (+5)");

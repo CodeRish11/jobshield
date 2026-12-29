@@ -42,6 +42,10 @@ export function localScore(form) {
     score += 10;
     reasons.push('Contact is only on WhatsApp and no official website is given. (+10)');
   }
+  if (text.includes('telegram') && !form.websiteUrl) {
+  score += 10;
+  reasons.push('Contact is only on Telegram and no official website is given. (+10)');
+}
   if (!form.companyName) {
     score += 5;
     reasons.push('Company name is not clearly mentioned. (+5)');
