@@ -45,6 +45,7 @@ React result card ◀── risk score + reasons ──────────�
 | Unrealistic fresher salary (≥ ₹1,00,000/month) | +15 |
 | Urgency / pressure ("today only", "pay now") | +10 |
 | WhatsApp-only contact, no website | +10 |
+| Telegram-only contact, no website | +10 |
 | Company name missing | +5 |
 
 Score is capped at 100. **0–30 LOW · 31–60 MEDIUM · 61–100 HIGH.**
@@ -79,7 +80,19 @@ curl -X POST http://localhost:8080/api/checks \
        "message":"Guaranteed job, no interview. Pay Rs 2000 training fee today only.",
        "contactEmail":"hr.abc@gmail.com"}'
 ```
+## Prerequisites
 
+- Java 17 or higher
+- Maven
+- Node.js and npm
+- Git
+
+Clone the project:
+
+```bash
+git clone https://github.com/CodeRish11/jobshield.git
+cd jobshield
+```
 ## Run locally
 
 ### Option A — quick demo (no MySQL needed)
@@ -96,6 +109,14 @@ npm run dev
 ```
 
 Open http://localhost:5173
+Backend health check: http://localhost:8080/api/health
+
+Run backend tests:
+
+```bash
+cd backend
+mvn test
+```
 
 ### Option B — with MySQL
 
