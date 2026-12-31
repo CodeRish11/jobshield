@@ -69,17 +69,86 @@ class ScoringServiceTest {
         assertTrue(result.score() <= 100);
     }
 
-@Test
-void telegramOnlyContactAddsPoints() {
-    CheckRequest request = new CheckRequest(
-            "XYZ Ltd",
-            "Contact us on Telegram to apply for this internship role.",
-            "hr@xyzltd.in", "9999999999", "");
+    @Test
+    void telegramOnlyContactAddsPoints() {
+        CheckRequest request = new CheckRequest(
+                "XYZ Ltd",
+                "Contact us on Telegram to apply for this internship role.",
+                "hr@xyzltd.in", "9999999999", "");
 
-    ScoringService.ScoreResult result = scoringService.score(request, false);
+        ScoringService.ScoreResult result = scoringService.score(request, false);
 
-    assertEquals(10, result.score());
-    assertTrue(result.reasons().stream()
-            .anyMatch(reason -> reason.contains("Telegram")));
-}
+        assertEquals(10, result.score());
+        assertTrue(result.reasons().stream()
+                .anyMatch(reason -> reason.contains("Telegram")));
+    }
+
+    @Test
+    void lookAlikeEmailDomainAddsPoints() {
+        CheckRequest request = new CheckRequest(
+                "Infosys",
+                "Dear candidate, your interview is scheduled on Monday at 10 AM. "
+                        + "Please carry your resume and government ID for verification.",
+                "hr@infosys-careers.xyz", "", "https://www.infosys.com/careers");
+
+        ScoringService.ScoreResult result = scoringService.score(request, false);
+
+        assertEquals(20, result.score());
+        assertTrue(result.reasons().stream()
+                .anyMatch(reason -> reason.contains("does not match")));
+    }
+
+    @Test
+    void personalEmailIsNotDoubleCountedAsDomainMismatch() {
+        CheckRequest request = new CheckRequest(
+                "Infosys",
+                "Dear candidate, your interview is scheduled on Monday at 10 AM. "
+                        + "Please carry your resume and government ID for verification.",
+                "hr@gmail.com", "", "https://www.infosys.com/careers");
+
+        ScoringService.ScoreResult result = scoringService.score(request, false);
+
+        assertEquals(20, result.score());
+    }
+
+    @Test
+    void shortenedLinkAddsPoints() {
+        CheckRequest request = new CheckRequest(
+                "XYZ Ltd",
+                "We are hiring interns. Apply for this role using this link: https://bit.ly/apply-now",
+                "hr@xyzltd.in", "9999999999", "https://xyzltd.in");
+
+        ScoringService.ScoreResult result = scoringService.score(request, false);
+
+        assertEquals(15, result.score());
+        assertTrue(result.reasons().stream()
+                .anyMatch(reason -> reason.contains("shortened")));
+    }
+
+    @Test
+    void hiddenScamPhrasesAreDetected() {
+        CheckRequest request = new CheckRequest(
+                "XYZ Ltd",
+                "Pay the refundable amount and share the verification code to confirm your seat.",
+                "hr@xyzltd.in", "9999999999", "https://xyzltd.in");
+
+        ScoringService.ScoreResult result = scoringService.score(request, false);
+
+        assertEquals(65, result.score());
+        assertEquals("HIGH", result.level());
+    }
+
+    @Test
+    void personalUpiIdAddsPoints() {
+        CheckRequest request = new CheckRequest(
+                "XYZ Ltd",
+                "To confirm your internship seat, transfer the amount to hr.sharma@paytm today.",
+                "hr@xyzltd.in", "9999999999", "https://xyzltd.in");
+
+        ScoringService.ScoreResult result = scoringService.score(request, false);
+
+        assertEquals(20, result.score());
+        assertTrue(result.reasons().stream()
+                .anyMatch(reason -> reason.contains("personal UPI")));
+    }
 }

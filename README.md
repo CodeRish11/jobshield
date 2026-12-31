@@ -40,6 +40,9 @@ React result card ◀── risk score + reasons ──────────�
 | Asks for money (fee / deposit) | +35 |
 | Asks for OTP / bank / Aadhaar details | +30 |
 | Personal email (Gmail/Yahoo) instead of company domain | +20 |
+| Email domain does not match company website domain | +20 |
+| Shortened / IP-address link hiding the real website | +15 |
+| Payment asked on a personal UPI ID | +20 |
 | Phone/email already reported by other students | +20 |
 | "Guaranteed job" / no interview | +15 |
 | Unrealistic fresher salary (≥ ₹1,00,000/month) | +15 |
